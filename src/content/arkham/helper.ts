@@ -1,5 +1,7 @@
 import $ from 'jquery'
 
+import { PATTERN_EVM_ADDRESS_LOOSE } from '@common/constants/reg'
+
 /**
  * Arkham styles its UI with Tailwind utilities plus hashed CSS-module names,
  * so class based anchors break on every redesign (see the 2025-11 fix). Prefer
@@ -13,12 +15,34 @@ export const ARKHAM_SELECTORS = {
     'a[title*="external explorer"]',
     'a[class*="__externalLink"]'
   ],
-  /** Address page: the block showing the address display name */
-  addressTitle: [
+  legacyAddressTitle: [
     'div[class*="EditableTitle-module"]',
-    'a[data-identity-hover-key]',
     'div[class*="__displayNameAddress"]'
   ]
+}
+
+/**
+ * Identity links belong to transfers. The address heading can be screen-reader
+ * only for guests, so mount in its details column, outside the clipped title.
+ */
+export const findAddressLabelTarget = (address: string) => {
+  const heading = document.querySelector('main h1')
+  if (heading) {
+    const displayed = heading.textContent?.match(PATTERN_EVM_ADDRESS_LOOSE)?.[0]
+    if (displayed && displayed.toLowerCase() !== address.toLowerCase()) {
+      return null
+    }
+    const column = heading.closest('main div.flex-col')
+    if (!column || column.querySelector('[data-transfer-side]')) return null
+    return column
+  }
+
+  const legacy = document.querySelector(
+    anyOf(ARKHAM_SELECTORS.legacyAddressTitle)
+  )
+  if (!legacy || legacy.closest('[data-transfer-side], [role="row"]'))
+    return null
+  return legacy.closest('span') ?? legacy.parentElement
 }
 
 /** Selector list as a single CSS query, for "wait until any of them shows up" */

@@ -1,3 +1,8 @@
+### v5.13.5
+
+- [fix] Show the Add Local Label button in the Arkham address header for both signed-in and signed-out users
+- [update] Upgrade Node.js from 18.18.0 to 24.24.x for local development and release builds
+
 ### v5.13.4
 
 - [update] Upgrade DOMPurify from 3.4.16 to 3.4.17

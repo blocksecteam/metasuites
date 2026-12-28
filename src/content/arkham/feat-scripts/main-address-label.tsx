@@ -1,30 +1,24 @@
 import { createRoot } from 'react-dom/client'
-import $ from 'jquery'
 
 import { ChainType } from '@common/constants'
-import { pickAddress } from '@common/utils'
 
 import { MainPrivateLabel } from '../components'
-import { ARKHAM_SELECTORS, findFirst } from '../helper'
 
-const renderMainAddressLabel = async () => {
-  const mainAddress = pickAddress(window.location.pathname)
+const renderMainAddressLabel = (target: Element, address: string) => {
+  const container = document.createElement('div')
+  container.id = '__metadock-main-address-label__'
+  target.append(container)
 
-  if (!mainAddress) return
+  const root = createRoot(container)
+  root.render(<MainPrivateLabel chainType={ChainType.EVM} address={address} />)
 
-  const anchorEl = findFirst(ARKHAM_SELECTORS.addressTitle)
-  if (!anchorEl.length) return
-
-  /** The anchor sits inside the row holding the name, so render as its sibling */
-  const containerEl = anchorEl.closest('span').first()
-  const targetEl = containerEl.length ? containerEl : anchorEl.parent()
-
-  const labelRootEl = $('<div class="flex items-center flex-wrap gap-2"></div>')
-  targetEl.append(labelRootEl)
-
-  createRoot(labelRootEl[0]).render(
-    <MainPrivateLabel chainType={ChainType.EVM} address={mainAddress} />
-  )
+  return {
+    container,
+    unmount() {
+      root.unmount()
+      container.remove()
+    }
+  }
 }
 
 export default renderMainAddressLabel

@@ -1,12 +1,12 @@
 {
   "name": "metasuites",
-  "version": "5.13.4",
+  "version": "5.13.5",
   "repository": {
     "type": "git",
     "url": "https://github.com/blocksecteam/metasuites.git"
   },
   "engines": {
-    "node": "18.18.0"
+    "node": "24.24.x"
   },
   "type": "module",
   "scripts": {

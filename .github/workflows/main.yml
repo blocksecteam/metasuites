@@ -18,9 +18,9 @@ jobs:
         uses: 'WyriHaximus/github-action-get-previous-tag@v1'
 
       - name: Use Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v6
         with:
-          node-version: '18.18.0'
+          node-version-file: '.nvmrc'
 
       - name: Build Extensions
         id: build_extensions

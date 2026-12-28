@@ -16,16 +16,15 @@ git clone https://github.com/blocksecteam/metasuites.git --recurse-submodules
 
 ## Installing Node.js
 
-You need to install Node.js v18.18.0. You can run the following commands in your terminal to check your local Node.js versions:
+Use Node.js 24.24.x. With [nvm](https://github.com/nvm-sh/nvm#installing-and-updating), run these commands from the repository root to install and select the version specified in `.nvmrc`:
 
 ```shell
+nvm install
+nvm use
 node -v
 ```
 
-If the versions are not correct or you don't have Node.js or Bun installed, download and follow their setup instructions:
-
-- Install Node.js using [fnm](https://github.com/Schniz/fnm) or from the [official website](https://nodejs.org)
-- Install Node.js using [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) running `nvm use` will automatically choose the right node version for you.
+You can also install Node.js 24.24.x using [fnm](https://github.com/Schniz/fnm) or from the [official website](https://nodejs.org).
 
 ## Installing yarn
 

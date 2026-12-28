@@ -5,8 +5,16 @@ import { ARKHAM_PAGES } from '@common/constants'
 
 import { initAddressPageScript, initTxPageScript } from './page-scripts'
 
+let cleanupAddressPage: (() => void) | undefined
+
 const execute = async () => {
-  const supportWebList = await store.get('supportWebList')
+  const [supportWebList, options] = await Promise.all([
+    store.get('supportWebList'),
+    store.get('options')
+  ])
+
+  cleanupAddressPage?.()
+  cleanupAddressPage = undefined
 
   const allowed = isAllowed(Object.values(supportWebList))
 
@@ -16,7 +24,8 @@ const execute = async () => {
 
   switch (pageName) {
     case ARKHAM_PAGES.ADDRESS.name:
-      initAddressPageScript()
+      if (options.enablePrivateLabels)
+        cleanupAddressPage = initAddressPageScript()
       break
     case ARKHAM_PAGES.TX.name:
       initTxPageScript()
